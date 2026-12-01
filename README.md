@@ -5,10 +5,10 @@ sage-green card held by an ivory band — but when they break the seal, the
 flaps open onto a dark, ember-lit stage and the **seven pheras play like a
 short film** before the card appears:
 
-1. A title card — *सप्तपदी · The Seven Sacred Vows*.
-2. Each phera, one by one: a gold drawing that draws itself inside a slowly
-   turning mandala (wheat, mountains, kalash, lotus, tree of life, sun & moon,
-   a pair of swans), the vow in Sanskrit with a plain-letter reading, and its
+1. A title card — *Saptapadi · The Seven Sacred Vows*.
+2. Each phera, one by one, entirely in English: a gold drawing that draws
+   itself inside a slowly turning mandala (wheat, mountains, kalash, lotus,
+   tree of life, sun & moon, a pair of swans), the vow's name, and its
    meaning appearing word by word like film subtitles. Two golden sparks —
    the couple — circle the mandala once per phera, and one of seven diyas at
    the bottom lights up.
@@ -18,8 +18,10 @@ short film** before the card appears:
 Guests are never trapped in the film:
 - **Tap anywhere** (or press Enter / →) to move to the next vow.
 - **Skip to invitation** is always in the bottom bar.
-- A soft temple-bell rings on each phera — it is synthesised in the browser
-  (no audio file), and the small bell button mutes it.
+- Each vow's **English meaning is read aloud** as it appears — your own
+  recordings if you add them, otherwise the guest's phone reads it in its own
+  voice, and the scene waits for the reading to finish. The small speaker
+  button mutes it. (No bell sounds.)
 - Phones with **reduced motion** turned on get calm fades instead.
 - At the end of the card there is a **“Watch the seven pheras again”** button.
 - If JavaScript fails for any reason, guests fall straight through to the card.
@@ -58,12 +60,30 @@ Both invitations stay online; share whichever link you prefer.
 
 Open `public/assets/app.js` and find `PHERAS` near the top of the Saptapadi
 section. Each of the seven entries has:
-- `dev` / `en` — the small label (e.g. `पहला फेरा` / `The First Vow`)
+- `en` — the small label (e.g. `The First Vow`)
 - `title` — the vow's name (e.g. `For Nourishment`)
-- `sans` / `tr` — the Sanskrit line and its plain-letter reading
-- `mean` — the meaning shown like subtitles
+- `mean` — the meaning, shown like subtitles and read aloud by the voice
 
 Timing lives just below in `const T = …` (milliseconds per scene).
+
+## The voice of the pheras
+
+As each vow appears, its English meaning is read aloud. Two ways, checked in
+this order:
+
+1. **Your own recordings (most beautiful).** Record the seven vows — a
+   family elder, your priest, or the two of you — and save them as:
+   `public/assets/vows/phera-1.mp3` … `phera-7.mp3`, plus an optional
+   `finale.mp3` for the closing line. If these files exist they are played
+   automatically, and each phera waits for its recording to finish before
+   moving on, so even a long, unhurried reading or chant fits.
+2. **The phone's own voice (automatic fallback).** With no recordings, the
+   guest's phone reads the vow's meaning in its own English voice (an
+   Indian-English voice where the phone has one), and the scene waits for
+   the reading to end before moving to the next phera.
+
+The speaker button under the top bar mutes the voice either way, and tapping
+ahead to the next phera stops the current reading cleanly.
 
 ## Changing wedding details (all in `public/index.html`)
 
@@ -83,8 +103,8 @@ card in an arched frame. Nothing else needs changing.
 
 Put an mp3 in `public/assets/` and set `const MUSIC = 'assets/music.mp3';` at
 the top of `public/assets/app.js`. It fades in when the card opens, and a
-small button appears to pause it. (The pheras' bell is separate and needs no
-file.)
+small button appears to pause it. (The pheras' voice is separate — see "The
+voice of the pheras" above.)
 
 ## Personal links for each guest
 
@@ -100,6 +120,4 @@ or send it straight to WhatsApp.
 
 - All dates and times are Indian Standard Time, so guests abroad see the correct countdown.
 - In the last ten days, the next celebrations get an "Up next" tag, and "Today" on the day. Past ones fade. After the muhurtham, the countdown becomes a thank-you message.
-- The Devanagari lines (सप्तपदी, the mantras, the फेरा labels) use the guest's
-  phone's own Indic fonts, which every Android and iPhone ships with.
 - Fonts (Cormorant Garamond, Great Vibes) are self-hosted under the SIL Open Font License.

@@ -26,7 +26,7 @@
   // Saptapadi state (declared early so the safety nets below can see it)
   const sapta = $('#sapta');
   let saptaOn = false, saptaIdx = -1, saptaTimer = 0, saptaReplay = false, lastTap = 0;
-  let soundOn = true, actx = null, emberRAF = 0;
+  let soundOn = true, emberRAF = 0;
 
   const reveal = () => { root.classList.remove('is-closed', 'is-sapta'); root.classList.add('is-open', 'is-done'); cover.hidden = true; if (sapta) sapta.hidden = true; };
   addEventListener('error', () => {
@@ -100,13 +100,12 @@
   // =====================================================================
   // SAPTAPADI — the seven pheras, told like a short film before the card
   // =====================================================================
-  // The vows are the traditional seven steps (Saptapadi). Each phera carries
-  // its Sanskrit line, a plain-letter reading, the meaning, and a drawing.
+  // The vows are the traditional seven steps (Saptapadi), told in English:
+  // each phera carries its name, its meaning, and a drawing.
   const P = 'pathLength="1"';
   const PHERAS = [
     {
-      num: '१', dev: 'पहला फेरा', en: 'The First Vow', title: 'For Nourishment',
-      sans: 'ॐ एकम् इषे विष्णुस्त्वा नयतु', tr: 'om ekam ishe vishnus tva nayatu',
+      num: '1', en: 'The First Vow', title: 'For Nourishment',
       mean: 'Together we take the first step — for nourishment. May our home always be full: of food, of warmth, of grace freely shared.',
       motif:
         `<path ${P} style="--p:0" d="M60 103C58 84 58 65 60 33"/>` +
@@ -119,8 +118,7 @@
         `<path ${P} style="--p:7" d="M60 33 60 20M60 33 50 19M60 33 70 19"/>`
     },
     {
-      num: '२', dev: 'दूसरा फेरा', en: 'The Second Vow', title: 'For Strength',
-      sans: 'ॐ द्वे ऊर्जे विष्णुस्त्वा नयतु', tr: 'om dve urje vishnus tva nayatu',
+      num: '2', en: 'The Second Vow', title: 'For Strength',
       mean: 'The second step — for strength. Of body, of mind, of spirit; may each be the other\u2019s courage when one forgets their own.',
       motif:
         `<path ${P} style="--p:0" d="M12 88H108"/>` +
@@ -130,8 +128,7 @@
         `<path ${P} style="--p:4" d="M28 40q4-4 8 0M40 31q4-4 8 0"/>`
     },
     {
-      num: '३', dev: 'तीसरा फेरा', en: 'The Third Vow', title: 'For Prosperity',
-      sans: 'ॐ त्रीणि रायस्पोषाय विष्णुस्त्वा नयतु', tr: 'om trini rayas-poshaya vishnus tva nayatu',
+      num: '3', en: 'The Third Vow', title: 'For Prosperity',
       mean: 'The third step — for prosperity. May what we earn be earned with honour, grow in our care, and be sweeter for being shared.',
       motif:
         `<path ${P} style="--p:0" d="M40 56C33 64 30 71 30 77 30 91 43 101 60 101 77 101 90 91 90 77 90 71 87 64 80 56Z"/>` +
@@ -145,8 +142,7 @@
         `<path ${P} style="--p:8" d="M57 78a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/>`
     },
     {
-      num: '४', dev: 'चौथा फेरा', en: 'The Fourth Vow', title: 'For Happiness',
-      sans: 'ॐ चत्वारि मायोभवाय विष्णुस्त्वा नयतु', tr: 'om chatvari mayobhavaya vishnus tva nayatu',
+      num: '4', en: 'The Fourth Vow', title: 'For Happiness',
       mean: 'The fourth step — for happiness. May trust, respect and laughter fill our days, and our two families beat as one heart.',
       motif:
         `<path ${P} style="--p:0" d="M60 28C53 40 53 56 60 66 67 56 67 40 60 28Z"/>` +
@@ -158,8 +154,7 @@
         `<path ${P} style="--p:6" d="M26 90C40 82 80 82 94 90"/>`
     },
     {
-      num: '५', dev: 'पाँचवाँ फेरा', en: 'The Fifth Vow', title: 'For Family',
-      sans: 'ॐ पञ्च प्रजाभ्यो विष्णुस्त्वा नयतु', tr: 'om pancha prajabhyo vishnus tva nayatu',
+      num: '5', en: 'The Fifth Vow', title: 'For Family',
       mean: 'The fifth step — for family. May our home be blessed with children of good heart, and our elders live surrounded by our care.',
       motif:
         `<path ${P} style="--p:0" d="M60 102V72"/>` +
@@ -175,8 +170,7 @@
         `<path ${P} style="--p:10" d="M40 102H80"/>`
     },
     {
-      num: '६', dev: 'छठा फेरा', en: 'The Sixth Vow', title: 'For Every Season',
-      sans: 'ॐ षड् ऋतुभ्यो विष्णुस्त्वा नयतु', tr: 'om shad ritubhyo vishnus tva nayatu',
+      num: '6', en: 'The Sixth Vow', title: 'For Every Season',
       mean: 'The sixth step — for every season. Through rain and shine, in sickness and in health, may we walk side by side, hand in hand.',
       motif:
         `<path ${P} style="--p:0" d="M28 48a14 14 0 1 0 28 0a14 14 0 1 0-28 0"/>` +
@@ -186,8 +180,7 @@
         `<path ${P} style="--p:4" d="M95 44l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z"/>`
     },
     {
-      num: '७', dev: 'सातवाँ फेरा', en: 'The Seventh Vow', title: 'For Friendship, Forever',
-      sans: 'ॐ सखा सप्तपदी भव', tr: 'om sakha saptapadi bhava',
+      num: '7', en: 'The Seventh Vow', title: 'For Friendship, Forever',
       mean: 'The seventh step — for friendship. With this step, you are my dearest friend — my companion for this life, and the seven to come.',
       motif:
         `<path ${P} style="--p:0" d="M46 84C44 72 44 58 49 50C52 45 58 45 59 50C60 53 59 56 59 58"/>` +
@@ -202,8 +195,8 @@
   ];
 
   const scTitle = $('#scTitle'), scPhera = $('#scPhera'), scFin = $('#scFin');
-  const motifSvg = $('#motif'), phNum = $('#phNum'), phDev = $('#phDev'), phEn = $('#phEn');
-  const phTitle = $('#phTitle'), phSans = $('#phSans'), phTr = $('#phTr'), phMean = $('#phMean');
+  const motifSvg = $('#motif'), phNum = $('#phNum'), phEn = $('#phEn');
+  const phTitle = $('#phTitle'), phMean = $('#phMean');
   const saptaHint = $('#saptaHint'), saptaFlash = $('#saptaFlash');
 
   // the seven progress diyas
@@ -214,31 +207,91 @@
   }
   const diyas = $$('.diya', diyasWrap);
 
-  const T = reduce ? { title: 3600, phera: 5400, fin: 4000 } : { title: 5200, phera: 7800, fin: 5600 };
+  const T = reduce ? { title: 3400, phera: 4800, fin: 4000 } : { title: 5000, phera: 6800, fin: 5600 };
 
   function saptaScene(el) {
     [scTitle, scPhera, scFin].forEach(s => s.classList.remove('on'));
     if (el) el.classList.add('on');
   }
 
-  // a soft temple bell, made in the browser (no audio file needed)
-  function chime(step) {
-    if (!soundOn || reduce) return;
+  // ------------------------------------------------------------------
+  // The voice of the pheras — as each vow appears, its ENGLISH MEANING is
+  // read aloud. Two ways, tried in this order:
+  //  1) Your own recordings, if they exist:
+  //       assets/vows/phera-1.mp3 … phera-7.mp3  (+ optional finale.mp3)
+  //     Each phera then waits for its recording to finish before moving on.
+  //  2) Otherwise, the guest's phone reads the meaning in its own English
+  //     voice (an Indian-English voice where the phone has one), and the
+  //     scene waits for the reading to end. The speaker button mutes it.
+  const VOWS_DIR = 'assets/vows/';
+  const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  const vowAudio = new Audio();   // one element, unlocked on the opening tap
+  let vowMode = null;             // 'files' | 'tts'
+  let voiceSeq = 0;               // invalidates stale speech callbacks
+  const FIN_EN = 'With these seven steps, we become companions for life.';
+
+  function probeVows() {
+    if (vowMode) return;
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
-      const t = actx.currentTime + 0.02;
-      [[524, 0.085], [1310, 0.04], [2102, 0.016]].forEach(([f, v]) => {
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = 'sine';
-        o.frequency.value = f * (1 + (step || 0) * 0.011);
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(v, t + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.00008, t + 2.4);
-        o.connect(g); g.connect(actx.destination);
-        o.start(t); o.stop(t + 2.5);
-      });
+      fetch(VOWS_DIR + 'phera-1.mp3', { method: 'HEAD' })
+        .then(r => { vowMode = r.ok ? 'files' : 'tts'; })
+        .catch(() => { vowMode = 'tts'; });
+    } catch (e) { vowMode = 'tts'; }
+  }
+  function stopVoice() {
+    voiceSeq++;
+    try { vowAudio.onerror = null; vowAudio.pause(); } catch (e) {}
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+  }
+  function englishVoice() {
+    const vs = speechSynthesis.getVoices() || [];
+    return vs.find(v => /en[-_]in/i.test(v.lang || '')) ||
+           vs.find(v => /^en/i.test(v.lang || '')) || null;
+  }
+  function tts(i) {
+    try {
+      if (!soundOn || !saptaOn || !('speechSynthesis' in window)) return;
+      const u = new SpeechSynthesisUtterance(i === 7 ? FIN_EN : PHERAS[i].mean);
+      const v = englishVoice();
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : 'en-IN';
+      u.rate = 0.92; u.pitch = 1;
+      const my = ++voiceSeq, at = i;
+      // hold the scene while the reading plays, then move on gently
+      u.onstart = () => {
+        if (my !== voiceSeq || !saptaOn || saptaIdx !== at || at >= 7) return;
+        clearTimeout(saptaTimer);
+        saptaTimer = setTimeout(saptaNext, 18000);   // safety cap
+      };
+      u.onend = () => {
+        if (my !== voiceSeq || !saptaOn || saptaIdx !== at || at >= 7) return;
+        clearTimeout(saptaTimer);
+        saptaTimer = setTimeout(saptaNext, 1500);
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
     } catch (e) {}
+  }
+  function speakVow(i) {
+    if (!soundOn || !saptaOn) return;
+    stopVoice();
+    if (vowMode === 'files') {
+      vowAudio.src = VOWS_DIR + (i === 7 ? 'finale.mp3' : 'phera-' + (i + 1) + '.mp3');
+      vowAudio.onerror = () => tts(i);
+      vowAudio.onloadedmetadata = () => {
+        // give a long recorded chant room before auto-advancing
+        if (saptaOn && i === saptaIdx && i < 7 && isFinite(vowAudio.duration)) {
+          clearTimeout(saptaTimer);
+          saptaTimer = setTimeout(saptaNext, Math.max(T.phera - 900, vowAudio.duration * 1000 + 2200));
+        }
+      };
+      vowAudio.play().catch(() => tts(i));
+    } else {
+      tts(i);
+    }
+  }
+  if ('speechSynthesis' in window) {
+    try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { try { speechSynthesis.getVoices(); } catch (e) {} }; } catch (e) {}
   }
 
   // rising golden embers while the vows play
@@ -280,11 +333,8 @@
   function showPhera(i) {
     const p = PHERAS[i];
     phNum.textContent = p.num;
-    phDev.textContent = p.dev;
     phEn.textContent = p.en;
     phTitle.textContent = p.title;
-    phSans.textContent = p.sans;
-    phTr.textContent = p.tr;
     phMean.innerHTML = p.mean.split(' ').map((w, k) => `<span style="--w:${k}">${w}</span>`).join(' ');
     motifSvg.innerHTML = p.motif;
     scPhera.style.setProperty('--ph-dur', (T.phera / 1000) + 's');
@@ -292,13 +342,14 @@
     void scPhera.offsetWidth;            // restart the animations
     scPhera.classList.add('play');
     saptaScene(scPhera);
-    chime(i);
+    setTimeout(() => { if (saptaOn && saptaIdx === i) speakVow(i); }, reduce ? 300 : 750);
     setTimeout(() => { if (saptaOn && diyas[i]) diyas[i].classList.add('lit'); }, reduce ? 300 : 1300);
   }
 
   function saptaNext() {
     if (!saptaOn) return;
     clearTimeout(saptaTimer);
+    stopVoice();
     saptaIdx++;
     if (saptaIdx < 7) {
       showPhera(saptaIdx);
@@ -308,7 +359,7 @@
       saptaScene(scFin);
       diyas.forEach(d => d.classList.add('lit'));
       saptaHint.textContent = 'Tap to open the invitation';
-      chime(7); setTimeout(() => chime(9), 260); setTimeout(() => chime(11), 540);
+      setTimeout(() => { if (saptaOn && saptaIdx === 7) speakVow(7); }, reduce ? 300 : 600);
       saptaTimer = setTimeout(saptaEnd, T.fin);
     } else {
       saptaEnd();
@@ -324,8 +375,8 @@
     sapta.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-sapta')));
     embersStart();
+    probeVows();
     saptaScene(scTitle);
-    chime(0);
     saptaTimer = setTimeout(saptaNext, T.title);
   }
 
@@ -333,6 +384,7 @@
     if (!saptaOn) return;
     saptaOn = false;
     clearTimeout(saptaTimer);
+    stopVoice();
     saptaFlash.classList.add('go');
     if (!saptaReplay) revealInvite();
     setTimeout(() => root.classList.remove('is-sapta'), 300);
@@ -355,9 +407,11 @@
   $('#saptaSound').addEventListener('click', e => {
     e.stopPropagation();
     soundOn = !soundOn;
+    if (!soundOn) stopVoice();
+    else if (saptaOn && saptaIdx >= 0 && saptaIdx <= 7) speakVow(saptaIdx);
     const b = $('#saptaSound');
     b.setAttribute('aria-pressed', String(soundOn));
-    b.setAttribute('aria-label', soundOn ? 'Turn bell sound off' : 'Turn bell sound on');
+    b.setAttribute('aria-label', soundOn ? 'Turn voice off' : 'Turn voice on');
   });
   addEventListener('keydown', e => {
     if (!saptaOn) return;
@@ -376,6 +430,16 @@
     if (opened) return;
     opened = true;
     root.classList.add('is-opening');
+    // unlock audio + speech while we still have the user's tap, so the
+    // vows may be recited when their scenes arrive
+    try { vowAudio.src = SILENT_WAV; vowAudio.play().catch(() => {}); } catch (e) {}
+    try {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0;
+        speechSynthesis.speak(u);
+      }
+    } catch (e) {}
     // the flaps swing open onto the dark stage where the pheras are told
     setTimeout(() => {
       try { saptaStart(false); } catch (e) { reveal(); }
@@ -583,5 +647,6 @@
   showMaker();
 
   // exposed for quick manual testing from the console
-  window.__sapta = { start: saptaStart, next: saptaNext, end: saptaEnd };
+  window.__sapta = { start: saptaStart, next: saptaNext, end: saptaEnd,
+    voice: () => ({ mode: vowMode, src: vowAudio.currentSrc, paused: vowAudio.paused }) };
 }
